@@ -73,6 +73,15 @@ Functionality/Performance Improvements and Additions
   accelerated :func:`~pypeit.core.trace.detect_slit_edges`,
   :func:`~pypeit.core.trace.identify_traces`, and
   :class:`~pypeit.edgetrace.EdgeTraceSet`.
+- Sped up large 2D polynomial fits, B-spline normal-equation assembly and
+  evaluation, and orthogonal polynomial basis evaluation (results match within
+  floating-point round-off): added an affine-rescaled chunked normal-equations
+  Cholesky path with automatic QR fallback in
+  :func:`~pypeit.core.fitting.polyfit2d_general`, vectorized small-span
+  assembly and evaluation in :class:`~pypeit.core.bspline.BSpline` and
+  :class:`~pypeit.core.bspline.BSpline2D`, and switched
+  :func:`~pypeit.core.basis.flegendre` and
+  :func:`~pypeit.core.basis.fchebyshev` to Vandermonde recurrences.
 
 
 Instrument-specific Updates
