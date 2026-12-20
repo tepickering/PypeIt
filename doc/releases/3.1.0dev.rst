@@ -60,6 +60,19 @@ Functionality/Performance Improvements and Additions
   :func:`~pypeit.core.flat.construct_illum_profile`, and evaluated the compact-object
   filter in :func:`~pypeit.core.procimg.lacosmic` only on sparse candidate patches
   with separable dilation in :func:`~pypeit.core.procimg.grow_mask`.
+- Sped up sky subtraction, object-finding sky-mask construction, and slit-edge
+  tracing while preserving identical results: vectorized
+  :func:`~pypeit.core.pixels.ximg_and_edgemask`, restricted
+  :func:`~pypeit.core.findobj_skymask.create_skymask`,
+  :func:`~pypeit.core.skysub.global_skysub`,
+  :func:`~pypeit.core.skysub.optimal_bkpts`, and
+  :func:`~pypeit.core.skysub.local_skysub_extract` to per-slit bounding boxes,
+  deferred unused ``ximg`` computation in
+  :func:`~pypeit.core.findobj_skymask.objs_in_slit`, hoisted mask queries and
+  slit slices in :mod:`~pypeit.find_objects` and :mod:`~pypeit.extraction`, and
+  accelerated :func:`~pypeit.core.trace.detect_slit_edges`,
+  :func:`~pypeit.core.trace.identify_traces`, and
+  :class:`~pypeit.edgetrace.EdgeTraceSet`.
 
 
 Instrument-specific Updates
