@@ -212,4 +212,8 @@ Bug Fixes
   :func:`~pypeit.core.skysub.convolve_skymodel` during joint IFU sky
   subtraction; issue #2284).  The routine now performs normalized masked FFT
   convolution by convolving both the masked image and the good-pixel mask.
+- Fixed a crash in ``pypeit_setup`` for MMT/Binospec frames taken with no target
+  loaded (e.g., afternoon calibrations), which have placeholder values for the
+  ``CATRA`` and ``CATDEC`` header cards.  The RA and DEC of these frames are now
+  set to 0, with a warning.
 
