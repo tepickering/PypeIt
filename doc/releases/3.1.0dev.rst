@@ -195,6 +195,11 @@ Bug Fixes
   any IFU setup with a standard failed in ``fit2illumflat``.  Standards also
   now get the scattered-light subtraction and cosmic-ray settings used for the
   science frames.
+- MMT/Binospec IFU: Corrected the zero point of the datacube WCS and of the
+  fiber coordinates in the ``spec1d`` files.  The catalog coordinates of the
+  observation fall 0.95 arcsec (+x) and 0.38 arcsec (+y) from the center of the
+  IFU, as measured with standard stars, not at its center.  Existing datacubes
+  must be rebuilt, and existing ``spec1d`` files re-reduced, to correct this.
 - 1D position matching (used, e.g., to identify echelle orders) now applies
   the matching tolerance before the assignment.  Previously, when the detected
   positions were shifted relative to the expected positions (orders missing at
